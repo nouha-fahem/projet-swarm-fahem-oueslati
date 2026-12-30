@@ -1,0 +1,30 @@
+### Secret Swarm
+ID                          NAME             DRIVER    CREATED        UPDATED
+5om6dw64ahgrfqca53j4tay1g   redis_password             20 hours ago   20 hours ago
+
+### Réseau backnet : option encrypted
+monapp_backnet overlay {"com.docker.network.driver.overlay.vxlanid_list":"4100","encrypted":"true"}
+
+### Utilisateur du conteneur app (ne doit pas être root)
+uid=1000(appuser) gid=1000(appuser) groups=1000(appuser)
+
+### Le secret est un fichier en lecture seule, monté en mémoire
+-r--r--r-- 1 root root 64 Dec 23 18:19 /run/secrets/redis_password
+tmpfs /run/secrets/redis_password tmpfs ro,relatime,inode64 0 0
+
+### Variables d'environnement de app (aucun mot de passe)
+REDIS_HOST=redis
+REDIS_PASSWORD_FILE=/run/secrets/redis_password
+
+### Question 8 : une variable d'environnement (conteneur de démonstration)
+RÉVÉLÉ      : docker inspect demo-env
+RÉVÉLÉ      : docker exec demo-env env
+
+### Question 8 : le secret redis_password, avec les mêmes commandes
+non révélé  : docker inspect e2d8ebe17502
+non révélé  : docker exec e2d8ebe17502 env
+non révélé  : docker secret inspect redis_password
+non révélé  : docker service inspect monapp_app
+
+### Mot de passe absent des fichiers du projet
+Absent du dossier du projet

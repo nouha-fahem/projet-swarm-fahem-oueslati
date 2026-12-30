@@ -1,0 +1,4 @@
+# Fins de ligne Linux partout : un script en CRLF ne marche pas sous Ubuntu
+* text=auto eol=lf
+*.png binary
+*.pdf binary

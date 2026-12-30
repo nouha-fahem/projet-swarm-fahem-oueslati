@@ -1,0 +1,30 @@
+# Stack "outils" : supervision visuelle du cluster (bonus)
+# Séparée de monapp : on peut l'ajouter ou la retirer sans toucher à l'application.
+# Page web : http://192.168.56.10:8081
+
+services:
+  visualizer:
+    image: dockersamples/visualizer:stable
+    ports:
+      - "8081:8080"
+    volumes:
+      # Accès à l'API Docker, pour lire la liste des nœuds et des tâches.
+      # Attention : ce fichier donne tous les droits sur Docker. Acceptable ici,
+      # sur un réseau privé ; à protéger par une authentification en production.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [supervision]
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager   # seul un manager connaît l'état du cluster
+      restart_policy:
+        condition: any
+        delay: 5s
+      resources:
+        limits:
+          memory: 192M
+
+networks:
+  supervision:
+    driver: overlay

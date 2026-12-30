@@ -1,0 +1,6 @@
+### Question 3 : nœuds qui portent une tâche web
+worker1
+manager1
+
+### Question 4 : mode de répartition et adresses virtuelles de app
+vip [{"NetworkID":"f84k9y5jg36re4cux9oalakum","Addr":"10.0.1.2/24"},{"NetworkID":"ta9oq24bg2fqolw9k9wwl9ugr","Addr":"10.0.2.2/24"}]

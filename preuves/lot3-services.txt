@@ -1,0 +1,14 @@
+### Répliques attendues : web 2/2, app 3/3, redis 1/1
+ID             NAME           MODE         REPLICAS               IMAGE                       PORTS
+d5vxz03fnqcd   monapp_app     replicated   3/3                    127.0.0.1:5000/monapp:2.0   
+ou8mb1imdvav   monapp_redis   replicated   1/1                    redis:7-alpine              
+qb3bprvcnu17   monapp_web     replicated   2/2 (max 1 per node)   nginx:1.27-alpine           *:8080->80/tcp
+
+### Placement des tâches
+NAME             NODE       CURRENT STATE
+monapp_app.1     worker1    Running 2 minutes ago
+monapp_app.2     worker1    Running 3 minutes ago
+monapp_app.3     manager1   Running 12 hours ago
+monapp_redis.1   worker1    Running 4 minutes ago
+monapp_web.1     worker1    Running about a minute ago
+monapp_web.2     manager1   Running 12 hours ago

@@ -1,0 +1,39 @@
+### 2.1 -> 2.2, order: start-first - 23/12/2026 18:15:09
+
+Avant : Bonjour, nouvelle version depuis le conteneur 440aacd42594 (version 2.1) - visites : 1953
+monapp_app
+Durée de l'opération : 53 s
+
+État de la mise à jour : rollback_completed
+Détail : rollback completed
+Version du service : 2.1
+Requêtes en erreur / total : 0 / 251
+Tâches app en marche, au minimum : 3 sur 3
+
+### Six appels après l'opération
+Bonjour, nouvelle version depuis le conteneur 440aacd42594 (version 2.1) - visites : 2205
+Bonjour, nouvelle version depuis le conteneur 440aacd42594 (version 2.1) - visites : 2206
+Bonjour, nouvelle version depuis le conteneur b3575c62eed4 (version 2.1) - visites : 2207
+Bonjour, nouvelle version depuis le conteneur b3575c62eed4 (version 2.1) - visites : 2208
+Bonjour, nouvelle version depuis le conteneur ec662231df64 (version 2.1) - visites : 2209
+Bonjour, nouvelle version depuis le conteneur ec662231df64 (version 2.1) - visites : 2210
+
+### Historique des tâches
+NAME               IMAGE                       NODE       CURRENT STATE             ERROR
+monapp_app.1       127.0.0.1:5000/monapp:2.1   worker2    Running 3 minutes ago     
+ \_ monapp_app.1   127.0.0.1:5000/monapp:2.0   manager1   Shutdown 3 minutes ago    
+ \_ monapp_app.1   127.0.0.1:5000/monapp:2.0   manager1   Failed 5 minutes ago      "task: non-zero exit (137)"
+ \_ monapp_app.1   127.0.0.1:5000/monapp:2.0   worker2    Shutdown 5 hours ago      
+ \_ monapp_app.1   127.0.0.1:5000/monapp:2.0   worker2    Shutdown 6 hours ago      
+monapp_app.2       127.0.0.1:5000/monapp:2.2   worker1    Shutdown 25 seconds ago   
+ \_ monapp_app.2   127.0.0.1:5000/monapp:2.2   worker1    Failed 27 seconds ago     "task: non-zero exit (137): do…"
+ \_ monapp_app.2   127.0.0.1:5000/monapp:2.1   worker2    Running 3 minutes ago     
+ \_ monapp_app.2   127.0.0.1:5000/monapp:2.0   worker1    Shutdown 3 minutes ago    
+ \_ monapp_app.2   127.0.0.1:5000/monapp:2.0   worker1    Failed 5 minutes ago      "No such container: monapp_app…"
+monapp_app.3       127.0.0.1:5000/monapp:2.1   manager1   Running 3 minutes ago     
+ \_ monapp_app.3   127.0.0.1:5000/monapp:2.0   worker1    Shutdown 3 minutes ago    
+ \_ monapp_app.3   127.0.0.1:5000/monapp:2.0   worker1    Failed 5 minutes ago      "task: non-zero exit (137)"
+ \_ monapp_app.3   127.0.0.1:5000/monapp:2.0   worker1    Shutdown 5 minutes ago    
+ \_ monapp_app.3   127.0.0.1:5000/monapp:2.0   manager1   Shutdown 5 minutes ago    
+
+Test 2.2 terminé. Résultat dans preuves/lot5-2.2.txt

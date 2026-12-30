@@ -1,0 +1,6 @@
+worker1
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+3ztb5yy46hhj6bb8af6nqoxxb *   manager1   Ready     Active         Leader           29.2.1
+mbobnf7suctyazhxfs0al6apo     worker1    Ready     Active                          29.2.1
+5tmif73md0ovt4vlwq78e4gtr     worker2    Ready     Active                          29.2.1
+map[db:true]

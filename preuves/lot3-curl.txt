@@ -1,0 +1,16 @@
+### Dix appels successifs
+Bonjour depuis le conteneur 539a11c8ddfe (version 2.0) - visites : 1
+Bonjour depuis le conteneur 539a11c8ddfe (version 2.0) - visites : 2
+Bonjour depuis le conteneur 01261a63cf09 (version 2.0) - visites : 3
+Bonjour depuis le conteneur 01261a63cf09 (version 2.0) - visites : 4
+Bonjour depuis le conteneur 0a6be18efdc2 (version 2.0) - visites : 5
+Bonjour depuis le conteneur 0a6be18efdc2 (version 2.0) - visites : 6
+Bonjour depuis le conteneur 539a11c8ddfe (version 2.0) - visites : 7
+Bonjour depuis le conteneur 539a11c8ddfe (version 2.0) - visites : 8
+Bonjour depuis le conteneur 01261a63cf09 (version 2.0) - visites : 9
+Bonjour depuis le conteneur 01261a63cf09 (version 2.0) - visites : 10
+
+### Le port 8080 répond sur les trois nœuds
+192.168.56.10 : Bonjour depuis le conteneur 0a6be18efdc2 (version 2.0) - visites : 11
+192.168.56.11 : Bonjour depuis le conteneur 539a11c8ddfe (version 2.0) - visites : 12
+192.168.56.12 : Bonjour depuis le conteneur 01261a63cf09 (version 2.0) - visites : 13

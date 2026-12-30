@@ -1,0 +1,49 @@
+# À chaque commit : vérifie le projet, teste l'application, puis publie les images
+# versionnées sur GitHub Container Registry (ghcr.io).
+name: monapp
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # permet aussi un lancement à la main
+
+permissions:
+  contents: read
+  packages: write           # nécessaire pour envoyer les images sur ghcr.io
+
+jobs:
+  tester-et-publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vérifier la syntaxe des scripts et des stacks
+        run: |
+          for f in scripts/*.sh; do bash -n "$f"; done
+          docker stack config -c docker-stack.yml > /dev/null
+          docker stack config -c docker-stack-outils.yml > /dev/null
+
+      - name: Tester l'application avec un vrai Redis protégé
+        run: |
+          docker build -t monapp:test app
+          docker network create test
+          MDP=$(openssl rand -hex 16)   # aléatoire : aucun mot de passe dans le dépôt
+          printf '%s' "$MDP" > /tmp/mdp
+          docker run -d --name redis --network test redis:7-alpine \
+            redis-server --requirepass "$MDP"
+          docker run -d --name app --network test -p 5000:5000 \
+            -e REDIS_HOST=redis -e REDIS_PASSWORD_FILE=/run/secrets/redis_password \
+            -v /tmp/mdp:/run/secrets/redis_password:ro monapp:test
+          sleep 5
+          curl -sf http://127.0.0.1:5000/health
+          curl -sf http://127.0.0.1:5000/ | grep 'visites : 1'
+          curl -sf http://127.0.0.1:5000/ | grep 'visites : 2'
+
+      - name: Construire et publier les trois versions
+        env:
+          PROPRIETAIRE: ${{ github.repository_owner }}
+          JETON: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$JETON" | docker login ghcr.io -u "$PROPRIETAIRE" --password-stdin
+          export IMAGE_BASE="ghcr.io/${PROPRIETAIRE,,}/monapp"
+          for v in 2.0 2.1 2.2; do bash scripts/build-push.sh "$v"; done

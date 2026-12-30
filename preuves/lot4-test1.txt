@@ -1,0 +1,56 @@
+### Test 1 - 23/12/2026 11:32:45
+
+### Placement avant
+NAME             NODE       CURRENT STATE
+monapp_app.1     worker2    Running 4 minutes ago
+monapp_app.2     manager1   Running 4 minutes ago
+monapp_app.3     manager1   Running 4 minutes ago
+monapp_redis.1   worker1    Running 5 minutes ago
+monapp_web.1     worker2    Running 4 minutes ago
+monapp_web.2     worker1    Running 5 minutes ago
+
+Compteur avant : Bonjour depuis le conteneur bde0030607a9 (version 2.0) - visites : 399
+
+>>> Dans l'onglet worker2, collez :
+    docker rm -f $(docker ps -q -f name=monapp_app | head -n 1)
+
+Temps de retour à l'état voulu : 11.7 s
+Requêtes en erreur / total : 0 / 137
+Compteur après : Bonjour depuis le conteneur bde0030607a9 (version 2.0) - visites : 537
+
+### Ce qu'a fait Swarm
+NAME               NODE       DESIRED STATE   CURRENT STATE             ERROR
+monapp_app.1       worker2    Running         Running 10 seconds ago    
+ \_ monapp_app.1   worker2    Shutdown        Failed 22 seconds ago     "task: non-zero exit (137)"
+ \_ monapp_app.1   worker2    Shutdown        Rejected 6 minutes ago    "failed to read config content…"
+ \_ monapp_app.1   manager1   Shutdown        Failed 6 minutes ago      "task: non-zero exit (137)"
+ \_ monapp_app.1   manager1   Shutdown        Shutdown 6 minutes ago    
+monapp_app.2       manager1   Running         Running 5 minutes ago     
+ \_ monapp_app.2   manager1   Shutdown        Failed 6 minutes ago      "task: non-zero exit (137)"
+ \_ monapp_app.2   worker2    Shutdown        Shutdown 14 minutes ago   
+ \_ monapp_app.2   manager1   Shutdown        Shutdown 6 minutes ago    
+ \_ monapp_app.2   manager1   Shutdown        Shutdown 6 minutes ago    
+monapp_app.3       manager1   Running         Running 5 minutes ago     
+ \_ monapp_app.3   manager1   Shutdown        Failed 6 minutes ago      "task: non-zero exit (137)"
+ \_ monapp_app.3   worker2    Shutdown        Shutdown 8 minutes ago    
+ \_ monapp_app.3   manager1   Shutdown        Shutdown 6 minutes ago    
+ \_ monapp_app.3   manager1   Shutdown        Shutdown 6 minutes ago    
+NAME               NODE       DESIRED STATE   CURRENT STATE            ERROR
+monapp_web.1       worker2    Running         Running 5 minutes ago    
+ \_ monapp_web.1   worker2    Shutdown        Failed 5 minutes ago     "task: non-zero exit (1)"
+ \_ monapp_web.1   worker2    Shutdown        Rejected 5 minutes ago   "Canceled: context canceled"
+ \_ monapp_web.1   manager1   Shutdown        Failed 6 minutes ago     "No such container: monapp_web…"
+ \_ monapp_web.1   worker1    Shutdown        Shutdown 9 minutes ago   
+monapp_web.2       worker1    Running         Running 5 minutes ago    
+ \_ monapp_web.2   worker2    Shutdown        Shutdown 8 minutes ago   
+ \_ monapp_web.2   worker1    Shutdown        Shutdown 9 minutes ago   
+ \_ monapp_web.2   worker2    Shutdown        Shutdown 8 minutes ago   
+ \_ monapp_web.2   worker2    Shutdown        Shutdown 8 minutes ago   
+NAME                 NODE      DESIRED STATE   CURRENT STATE             ERROR
+monapp_redis.1       worker1   Running         Running 5 minutes ago     
+ \_ monapp_redis.1   worker1   Shutdown        Shutdown 9 minutes ago    
+ \_ monapp_redis.1   worker1   Shutdown        Shutdown 9 minutes ago    
+ \_ monapp_redis.1   worker1   Shutdown        Shutdown 9 minutes ago    
+ \_ monapp_redis.1   worker1   Shutdown        Rejected 24 minutes ago   "Canceled: context canceled"
+
+Test 1 terminé. Résultat dans preuves/lot4-test1.txt
