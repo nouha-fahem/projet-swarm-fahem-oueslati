@@ -1,0 +1,73 @@
+### Test 2 - 30/12/2026 21:53:51
+
+### Placement avant
+NAME             NODE       CURRENT STATE
+monapp_app.1     worker2    Running 25 minutes ago
+monapp_app.2     worker1    Running 25 minutes ago
+monapp_app.3     worker2    Running 25 minutes ago
+monapp_redis.1   worker1    Running 4 hours ago
+monapp_web.1     worker1    Running 4 hours ago
+monapp_web.2     manager1   Running 4 hours ago
+
+Compteur avant : Bonjour, nouvelle version depuis le conteneur d29082246aee (version 2.1) - visites : 2719
+
+>>> worker2 passe en drain
+
+Temps de retour à l'état voulu : 20.9 s
+Requêtes en erreur / total : 0 / 159
+Compteur après : Bonjour, nouvelle version depuis le conteneur d29082246aee (version 2.1) - visites : 2880
+
+### Ce qu'a fait Swarm
+NAME               NODE       DESIRED STATE   CURRENT STATE             ERROR
+monapp_app.1       manager1   Running         Running 10 seconds ago    
+ \_ monapp_app.1   worker2    Shutdown        Shutdown 17 seconds ago   
+ \_ monapp_app.1   worker1    Shutdown        Shutdown 25 minutes ago   
+ \_ monapp_app.1   worker2    Shutdown        Shutdown 26 minutes ago   
+ \_ monapp_app.1   worker2    Shutdown        Shutdown 30 minutes ago   
+monapp_app.2       worker1    Running         Running 25 minutes ago    
+ \_ monapp_app.2   manager1   Shutdown        Shutdown 25 minutes ago   
+ \_ monapp_app.2   worker2    Shutdown        Shutdown 26 minutes ago   
+ \_ monapp_app.2   manager1   Shutdown        Shutdown 30 minutes ago   
+ \_ monapp_app.2   worker1    Shutdown        Shutdown 4 hours ago      
+monapp_app.3       worker1    Running         Running 11 seconds ago    
+ \_ monapp_app.3   worker2    Shutdown        Shutdown 17 seconds ago   
+ \_ monapp_app.3   worker1    Shutdown        Shutdown 25 minutes ago   
+ \_ monapp_app.3   worker2    Shutdown        Shutdown 30 minutes ago   
+ \_ monapp_app.3   worker1    Shutdown        Shutdown 4 hours ago      
+NAME               NODE       DESIRED STATE   CURRENT STATE          ERROR
+monapp_web.1       worker1    Running         Running 4 hours ago    
+ \_ monapp_web.1   worker2    Shutdown        Shutdown 4 hours ago   
+ \_ monapp_web.1   worker2    Shutdown        Failed 4 hours ago     "No such container: monapp_web…"
+ \_ monapp_web.1   worker2    Shutdown        Complete 4 hours ago   
+ \_ monapp_web.1   worker1    Shutdown        Shutdown 7 days ago    
+monapp_web.2       manager1   Running         Running 4 hours ago    
+ \_ monapp_web.2   manager1   Shutdown        Failed 4 hours ago     "task: non-zero exit (1)"
+ \_ monapp_web.2   manager1   Shutdown        Rejected 4 hours ago   "failed to read config content…"
+ \_ monapp_web.2   manager1   Shutdown        Failed 4 hours ago     "No such container: monapp_web…"
+ \_ monapp_web.2   manager1   Shutdown        Failed 4 hours ago     "task: non-zero exit (1)"
+NAME                 NODE      DESIRED STATE   CURRENT STATE         ERROR
+monapp_redis.1       worker1   Running         Running 4 hours ago   
+ \_ monapp_redis.1   worker1   Shutdown        Failed 4 hours ago    "No such container: monapp_red…"
+ \_ monapp_redis.1   worker1   Shutdown        Failed 7 days ago     "No such container: monapp_red…"
+ \_ monapp_redis.1   worker1   Shutdown        Shutdown 7 days ago   
+ \_ monapp_redis.1   worker1   Shutdown        Shutdown 7 days ago   
+
+### Placement 20 s après le retour de worker2
+NAME             NODE       CURRENT STATE
+monapp_app.1     manager1   Running 30 seconds ago
+monapp_app.2     worker1    Running 25 minutes ago
+monapp_app.3     worker1    Running 31 seconds ago
+monapp_redis.1   worker1    Running 4 hours ago
+monapp_web.1     worker1    Running 4 hours ago
+monapp_web.2     manager1   Running 4 hours ago
+
+### Placement après docker service update --force monapp_app
+NAME             NODE       CURRENT STATE
+monapp_app.1     worker2    Running 36 seconds ago
+monapp_app.2     manager1   Running 20 seconds ago
+monapp_app.3     worker2    Running 52 seconds ago
+monapp_redis.1   worker1    Running 4 hours ago
+monapp_web.1     worker1    Running 4 hours ago
+monapp_web.2     manager1   Running 4 hours ago
+
+Test 2 terminé. Résultat dans preuves/lot4-test2.txt
