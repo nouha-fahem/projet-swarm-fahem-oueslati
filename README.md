@@ -1,6 +1,6 @@
 # monapp en haute disponibilité avec Docker Swarm
 
-**Vidéo de démonstration : À COMPLÉTER (lien YouTube non répertorié ou Google Drive)**
+**Vidéo de démonstration : https://drive.google.com/drive/folders/1oVsaB0rY9PbOATQSE1sYb_wk9RpJct2w?usp=sharing**
 
 Auteures : Nouha Fahem et Oumaima Oueslati
 
@@ -16,7 +16,7 @@ monapp est un compteur de visites : nginx (point d'entrée), Flask (application)
 ## 1. Prérequis
 
 - VirtualBox et un PC avec 8 Go de RAM au minimum (16 Go conseillés).
-- Trois VM Ubuntu avec un utilisateur `sudo` et un accès à Internet. Nous avons utilisé Ubuntu 25.04 ; le sujet conseille Ubuntu Server 24.04.
+- Trois VM **Ubuntu Desktop** avec un utilisateur `sudo` et un accès à Internet. Nous avons utilisé la version 25.04. Le script `install-node.sh` donne l'adresse fixe avec `nmcli` (NetworkManager), présent sur Ubuntu Desktop. Sur Ubuntu Server, où `nmcli` est absent par défaut, il installe Docker et donne le nom, puis s'arrête : donnez alors l'adresse fixe de la carte 2 avec netplan.
 - Le même nom d'utilisateur sur les trois VM. Remplacez `vboxuser` par le vôtre dans les commandes.
 
 | VM | Adresse | RAM | vCPU |
